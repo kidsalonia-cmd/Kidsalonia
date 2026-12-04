@@ -81,8 +81,10 @@ const gurgaonLocalEntry = { path: "/gurgaon-salon-near-me", lastmod: new Date().
 const waxingEntry = { path: "/waxing-gurgaon", lastmod: new Date().toISOString().slice(0, 10), priority: "0.9", changefreq: "weekly" };
 const mundanEntry = { path: "/mundan-ceremony-gurgaon", lastmod: new Date().toISOString().slice(0, 10), priority: "0.9", changefreq: "weekly" };
 
+const familyGuideEntries = ["first-haircut", "family-nail-care", "family-mundan", "society-salon-visit"].map(slug => ({ path: `/family-guides/${slug}`, lastmod: "2026-12-04", priority: "0.8", changefreq: "monthly" }));
+
 const routes = uniqueByPath([
-  ...registryEntries, ...serviceEntries, gurgaonLocalEntry, waxingEntry, mundanEntry,
+  ...registryEntries, ...serviceEntries, ...familyGuideEntries, gurgaonLocalEntry, waxingEntry, mundanEntry,
   franchiseDirectoryEntry, franchiseMediaKitEntry, ...franchiseCityEntries, ...blogEntries,
 ]);
 
@@ -99,7 +101,7 @@ ${routes.map((route) => `  <url>
 `;
 
 const localPages = uniqueByPath([
-  ...registryEntries, ...serviceEntries, gurgaonLocalEntry, waxingEntry, mundanEntry,
+  ...registryEntries, ...serviceEntries, ...familyGuideEntries, gurgaonLocalEntry, waxingEntry, mundanEntry,
   franchiseDirectoryEntry, franchiseMediaKitEntry, ...franchiseCityEntries,
 ]).filter((entry) => !entry.path.startsWith("/insights/"))
   .map((entry) => `- [${entry.path === "/" ? "Home" : entry.path.slice(1).replaceAll("-", " ")}](${entry.path})`).join("\n");
