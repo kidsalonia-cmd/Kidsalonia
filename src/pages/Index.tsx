@@ -51,7 +51,7 @@ const Index = () => {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <SEO
-        title="Best Kids Salon, Nail Art & Mundan in Gurgaon | KidSalonia"
+        title="KidSalonia | Kids Salon, Haircuts, Nail Art & Mundan in Gurgaon"
         description="KidSalonia is Gurugram’s trusted kids salon and nail art studio for kids haircuts, baby first haircut, mundan, manicure, pedicure and hairdresser services near Airia Mall."
         canonical={`${BASE_URL}/`}
         jsonLd={[organizationSchema, websiteSchema, localBusinessSchema, homepageServiceSchema, createFAQSchema(homepageFAQs), homepageBreadcrumbSchema]}
@@ -63,6 +63,10 @@ const Index = () => {
       <WeeklyBanner />
       <RealExperiencesSection />
       <IntroSection />
+      <section className="mx-auto max-w-4xl px-6 py-6 text-center">
+        <h2 className="text-xl font-bold">Find KidSalonia in Gurgaon</h2>
+        <p className="mt-2 text-muted-foreground">Looking for Kid Salonia or Kids Salonia? You are in the right place. KidSalonia is a kids and family salon in Sector 67, Gurugram, near Airia Mall, offering haircuts, nail art, manicure, pedicure and Mundan at the salon or at home.</p>
+      </section>
       <HairSection />
       <NailsSection />
       <SkinSection />
