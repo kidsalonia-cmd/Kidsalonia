@@ -12,6 +12,7 @@ interface SEOProps {
 
 export const BASE_URL = "https://www.kidsalonia.com";
 export const BUSINESS_NAME = "KidSalonia";
+const BRAND_ALTERNATE_NAMES = ["Kid Salonia", "Kids Salonia", "KidSalonia Kids Salon"];
 export const BUSINESS_PHONE = "+918130307036";
 export const BUSINESS_PHONE_ALT = "+919773864949";
 export const BUSINESS_ADDRESS =
@@ -128,6 +129,7 @@ export const organizationSchema = {
   "@type": "Organization",
   "@id": ORGANIZATION_ID,
   name: BUSINESS_NAME,
+  alternateName: BRAND_ALTERNATE_NAMES,
   url: BASE_URL,
   logo: {
     "@type": "ImageObject",
@@ -161,6 +163,7 @@ export const websiteSchema = {
   "@type": "WebSite",
   "@id": `${BASE_URL}/#website`,
   name: BUSINESS_NAME,
+  alternateName: BRAND_ALTERNATE_NAMES,
   url: BASE_URL,
   publisher: { "@id": ORGANIZATION_ID },
   inLanguage: "en-IN",
@@ -176,7 +179,7 @@ export const localBusinessSchema = {
   "@type": ["HairSalon", "BeautySalon", "NailSalon", "LocalBusiness"],
   "@id": LOCAL_BUSINESS_ID,
   name: BUSINESS_NAME,
-  alternateName: "KidSalonia Kids Salon & Nail Studio",
+  alternateName: [...BRAND_ALTERNATE_NAMES, "KidSalonia Kids Salon & Nail Studio"],
   description:
     "KidSalonia is a child-friendly kids salon, hairdresser, nail art studio, manicure and pedicure destination in Gurugram for kids, families and moms.",
   url: BASE_URL,
