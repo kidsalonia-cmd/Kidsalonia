@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from "react";
+import { useSearchParams } from "react-router-dom";
+import { franchiseCities } from "@/data/franchise-cities";
 import {
   ArrowRight,
   Award,
@@ -157,18 +159,6 @@ const processSteps = [
   },
 ];
 
-const locationOptions = [
-  "Gurugram",
-  "Manesar",
-  "Sohna",
-  "Faridabad",
-  "Delhi",
-  "Noida",
-  "Greater Noida",
-  "Ghaziabad",
-  "Other city",
-];
-
 const investmentOptions = [
   "Below ₹25 lakh",
   "₹25 lakh – ₹40 lakh",
@@ -198,6 +188,7 @@ const franchiseSchema = {
 
 const Franchise = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [params] = useSearchParams();
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -243,19 +234,10 @@ const Franchise = () => {
   return (
     <>
       <SEO
-        title="Kidsalonia Franchise Opportunity | Start a Kids Salon Franchise"
-        description="Start a Kidsalonia kids salon franchise in Gurugram, Delhi NCR, or another city. Get outlet setup, training, marketing, and operational support."
+        title="KidSalonia | Kids Salon Franchise & Business Opportunity in India"
+        description="Explore opening a KidSalonia kids salon franchise anywhere in India, including residential societies, townships, high streets and malls. Apply for location evaluation and setup support."
         canonical={`${BASE_URL}/franchise`}
-        keywords={[
-          "Kidsalonia franchise",
-          "kids salon franchise",
-          "children salon franchise India",
-          "kids salon business opportunity",
-          "salon franchise Gurugram",
-          "salon franchise Delhi NCR",
-          "kids grooming franchise",
-        ]}
-        schema={[
+        jsonLd={[
           organizationSchema,
           websiteSchema,
           franchiseSchema,
@@ -292,12 +274,12 @@ const Franchise = () => {
               </div>
 
               <h1 className="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-                Build a joyful business with{" "}
+                Open a kids salon franchise in India with{" "}
                 <span className="text-pink-600">Kidsalonia</span>
               </h1>
 
               <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-                Bring a trusted, child-friendly salon experience to your city.
+                Bring a trusted, child-friendly salon experience to your city, town or residential neighbourhood.
                 Become a Kidsalonia franchise partner and receive support across
                 outlet planning, training, operations, branding, and marketing.
               </p>
@@ -427,23 +409,8 @@ const Franchise = () => {
                     >
                       Preferred city *
                     </label>
-                    <select
-                      id="city"
-                      name="city"
-                      required
-                      defaultValue=""
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-pink-400 focus:ring-4 focus:ring-pink-100"
-                    >
-                      <option value="" disabled>
-                        Select city
-                      </option>
-
-                      {locationOptions.map((city) => (
-                        <option key={city} value={city}>
-                          {city}
-                        </option>
-                      ))}
-                    </select>
+                    <input id="city" name="city" required type="text" list="franchise-city-options" defaultValue={params.get("city") || ""} placeholder="Enter any city, town or village" className="w-full rounded-xl border border-slate-200 px-4 py-3" />
+                    <datalist id="franchise-city-options">{franchiseCities.map(city => <option key={city.slug} value={city.name}>{city.state}</option>)}</datalist>
                   </div>
 
                   <div>
@@ -478,13 +445,13 @@ const Franchise = () => {
                     htmlFor="location"
                     className="mb-1.5 block text-sm font-semibold text-slate-700"
                   >
-                    Proposed property or locality
+                    Proposed society, road, locality or property
                   </label>
                   <input
                     id="location"
                     name="location"
                     type="text"
-                    placeholder="Example: Sector 65, Gurugram"
+                    placeholder="Society, road, sector, mall, PIN code or property address"
                     className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-pink-400 focus:ring-4 focus:ring-pink-100"
                   />
                 </div>
@@ -924,6 +891,7 @@ const Franchise = () => {
         </section>
       </main>
 
+      <section className="mx-auto max-w-5xl px-6 py-10"><h2 className="text-3xl font-bold">Find a franchise opportunity near your proposed location</h2><p className="mt-4">We welcome enquiries from any Indian state or union territory, including small towns, residential societies, apartment complexes, townships, local roads, high streets and shopping centres. Share the exact locality and property details for a feasibility review. These are proposed franchise territories, not existing salon branches.</p><a className="mt-4 inline-block font-bold text-pink-600" href="/franchise/cities">Explore franchise cities across India</a><p className="mt-4"><a className="font-bold text-pink-600" href="#franchise-form">Apply for your preferred location</a></p></section>
       <Footer />
     </>
   );
