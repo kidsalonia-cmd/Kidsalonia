@@ -45,7 +45,7 @@ export default function WaxingServicePage() {
     <div className="min-h-screen bg-background">
       <SEO
         title={isLocal ? `Home Waxing Near ${locality} | KidSalonia` : "Waxing at Home in Gurgaon | KidSalonia"}
-        description="Enquire about at-home waxing in Gurgaon within 15 km of KidSalonia Sector 67. Confirm availability, travel charges and your preferred appointment."
+        description="Enquire about waxing at home in Sector 67 Gurgaon. Priority near Airia Mall within 5 km; extended enquiries up to 15 km by availability."
         canonical={canonical}
         jsonLd={[
           localBusinessSchema,
@@ -66,7 +66,7 @@ export default function WaxingServicePage() {
               {isLocal ? `At-Home Waxing Near ${locality}, Gurgaon` : "Waxing at Home in Gurgaon"}
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">
-              KidSalonia accepts at-home waxing enquiries within 15 km of its Sector 67 salon in Gurgaon. Share your sector, society or road and preferred timing; our team will confirm whether home service is available for your location.
+              KidSalonia prioritizes at-home waxing enquiries within 5 km of its Sector 67 salon, near Airia Mall, and checks enquiries up to 15 km individually. Share your sector, society or road and preferred timing; our team will confirm whether home service is available for your location.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#25D366] px-6 py-3 font-bold text-white">Book Waxing on WhatsApp</a>
@@ -91,7 +91,8 @@ export default function WaxingServicePage() {
             <h2 className="text-2xl font-black">Also looking for salon services?</h2>
             <p className="mt-3 text-white/75">Visit KidSalonia in Sector 67 for kids salon, nail art, manicure, pedicure, hair spa and related grooming services.</p>
             <div className="mt-6 flex flex-wrap gap-2">
-              <Link to="/gurgaon-salon-near-me" className="rounded-full bg-white px-4 py-2 text-sm font-bold text-slate-950">Explore Gurgaon services</Link>
+              <Link to="/family-guides/home-salon-services" className="rounded-full bg-white px-4 py-2 text-sm font-bold text-slate-950">All home services</Link>
+              <Link to="/ks-nails-studio-and-academy" className="rounded-full border border-white/40 px-4 py-2 text-sm font-bold">KS Nails Studio</Link>
               <Link to="/find-us" className="rounded-full border border-white/40 px-4 py-2 text-sm font-bold">Salon directions</Link>
             </div>
           </div>

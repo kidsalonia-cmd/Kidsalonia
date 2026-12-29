@@ -1,4 +1,5 @@
 import { useState } from "react";
+import priorityAreas from "@/data/local-priority-areas.json";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -15,6 +16,7 @@ const services = [
   ["Hair Styling & Hair Spa", "/hair"],
   ["At-Home Waxing", "/waxing-gurgaon"],
   ["Home Salon Enquiries", "/family-guides/home-salon-services"],
+  ["KS Nails Studio & Academy", "/ks-nails-studio-and-academy"],
 ] as const;
 
 const localities = [
@@ -30,7 +32,8 @@ const faqs = [
 
 export default function GurgaonLocalSalon() {
   const [query, setQuery] = useState("");
-  const filtered = localities.filter((name) => name.toLowerCase().includes(query.trim().toLowerCase()));
+  const nearby = [...new Set([...priorityAreas.groups.flatMap(group => group.areas), ...localities])];
+  const filtered = nearby.filter((name) => name.toLowerCase().includes(query.trim().toLowerCase()));
   const whatsapp = "https://wa.me/918130307036?text=" + encodeURIComponent("Hi KidSalonia, please confirm salon or home-service availability for my area" + (query.trim() ? ": " + query.trim() : "") + ".");
   return <div className="min-h-screen bg-background">
     <SEO title="Kids & Family Salon Near You in Gurgaon | KidSalonia" description="Find kids haircuts, baby first haircut, nail art, manicure, pedicure and Mundan near Sector 67, Gurgaon. Enquire about home services within 15 km." canonical={`${BASE_URL}/gurgaon-salon-near-me`} jsonLd={[localBusinessSchema, createFAQSchema(faqs), createBreadcrumbSchema([{name:"Home",url:BASE_URL},{name:"Gurgaon Salon Near Me",url:`${BASE_URL}/gurgaon-salon-near-me`}])]} />
@@ -39,7 +42,7 @@ export default function GurgaonLocalSalon() {
       <section className="bg-gradient-to-br from-pink-50 via-white to-sky-50 px-5 py-16 md:py-24">
         <div className="mx-auto max-w-6xl">
           <h1 className="max-w-4xl text-4xl font-black tracking-tight text-slate-950 md:text-6xl">Kids &amp; Family Salon Near You in Gurgaon</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">Visit KidSalonia in Sector 67 near Airia Mall for children's haircuts, first haircuts, nail art, manicure and pedicure. We welcome families from Sohna Road, Golf Course Extension Road, SPR, DLF and nearby residential communities. Enquire about selected home services within 15 km of the salon; availability and conveyance charges depend on the address and appointment.</p>
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">Visit KidSalonia in Sector 67 near Airia Mall for children's haircuts, first haircuts, nail art, manicure and pedicure. We welcome families from Sohna Road, Golf Course Extension Road, SPR, DLF and nearby residential communities. Our first priority is the 5 km neighbourhood around Sector 67, with wider home enquiries up to 15 km. Visit KS Nails Studio &amp; Academy opposite Airia Mall for nail studio enquiries. Availability and conveyance depend on your specific address and appointment.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/book" className="rounded-full bg-primary px-6 py-3 font-bold text-white">Book Appointment</Link>
             <Link to="/find-us" className="rounded-full border border-primary px-6 py-3 font-bold text-primary">Directions</Link>
@@ -53,6 +56,7 @@ export default function GurgaonLocalSalon() {
       </section>
       <section className="mx-auto max-w-6xl px-5 py-10">
         <h2 className="text-3xl font-black">Visiting from your sector or residential society?</h2>
+        <div className="mt-4 rounded-2xl border bg-card p-4"><h3 className="font-bold">5 km priority areas around JMD Suburbio 2</h3><p className="mt-2 text-sm text-muted-foreground">Start with Sector 67, 67A, 68, 66, Sohna Road, Ramgarh, Badshahpur and nearby societies. Individual distances are not verified. <Link to="/family-guides/home-salon-services" className="font-bold text-primary underline">View home-service options</Link>.</p></div>
         <p className="mt-3 max-w-3xl text-muted-foreground">Search your sector, society, road or landmark below. This directory helps you plan your visit or ask about service availability; it is not a list of branches or a guarantee that every listed address falls within 15 km.</p>
         <label htmlFor="salon-locality" className="mt-5 block font-semibold">Enter your area</label>
         <div className="mt-2 flex flex-wrap gap-3">

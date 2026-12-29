@@ -40,7 +40,9 @@ const Header = () => {
     { label: "Hair", href: "/hair" },
     { label: "Skin", href: "/skin" },
     { label: "Nails", href: "/nails" },
-    { label: "Mundan", href: "/mundan" },
+    { label: "Mundan", href: "/mundan-ceremony-gurgaon" },
+    { label: "Home Services", href: "/family-guides/home-salon-services" },
+    { label: "KS Nails Studio", href: "/ks-nails-studio-and-academy" },
   ];
 
   const closeMobileMenu = () => setMobileMenuOpen(false);

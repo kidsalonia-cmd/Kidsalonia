@@ -143,6 +143,9 @@ const Footer = () => {
               <li><Link to="/hair" className="hover:text-[#EE2852] transition">Hair</Link></li>
               <li><Link to="/skin" className="hover:text-[#EE2852] transition">Skin</Link></li>
               <li><Link to="/nails" className="hover:text-[#EE2852] transition">Nails</Link></li>
+              <li><Link to="/family-guides/home-salon-services" className="hover:text-[#EE2852] transition">Home Salon Services</Link></li>
+              <li><Link to="/ks-nails-studio-and-academy" className="hover:text-[#EE2852] transition">KS Nails Studio &amp; Academy</Link></li>
+              <li><Link to="/gurgaon-salon-near-me" className="hover:text-[#EE2852] transition">Nearby Gurgaon Areas</Link></li>
               <li><a href="/#gallery" className="hover:text-[#EE2852] transition">Gallery</a></li>
               <li><Link to="/insights" className="hover:text-[#EE2852] transition">Insights</Link></li>
               <li><Link to="/about-us" className="hover:text-[#EE2852] transition">About Us</Link></li>

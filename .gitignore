@@ -5,3 +5,6 @@ dist
 .DS_Store
 *.local
 supabase/.temp
+
+# Offline keyword research output (never publish)
+.seo-research/
