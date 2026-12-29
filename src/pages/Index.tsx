@@ -66,12 +66,12 @@ const Index = () => {
       <IntroSection />
       <section className="mx-auto max-w-4xl px-6 py-6 text-center">
         <h2 className="text-2xl font-bold">Kids &amp; Family Salon Near You in Gurgaon</h2>
-        <p className="mt-2 text-muted-foreground">Looking for Kid Salonia or Kids Salonia? Visit KidSalonia at A-19 JMD Suburbio 2, Sector 67, near Airia Mall. We welcome families from Sohna Road, Golf Course Extension Road, Southern Peripheral Road and nearby residential communities. Home waxing and Mundan enquiries prioritize families within 5 km of Sector 67, with wider enquiries up to 15 km subject to availability and travel charges. Discover KS Nails Studio &amp; Academy opposite Airia Mall for nail studio and academy enquiries.</p>
+        <p className="mt-2 text-muted-foreground">Looking for Kid Salonia or Kids Salonia? Visit KidSalonia at A-19 JMD Suburbio 2, Sector 67, near Airia Mall. We welcome families from Sohna Road, Golf Course Extension Road, Southern Peripheral Road and nearby residential communities. Home waxing and Mundan enquiries prioritize families within 5 km of Sector 67, with wider enquiries up to 20 km subject to availability and travel charges. Discover KS Nails Studio &amp; Academy opposite Airia Mall for nail studio and academy enquiries.</p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           {[
             ["Kids Haircuts", "/kids-haircut-gurgaon"], ["Baby First Haircut", "/baby-first-haircut"], ["Mundan at Home or Salon", "/mundan-ceremony-gurgaon"],
             ["Nail Art", "/nail-art-gurgaon"], ["Manicure", "/manicure-gurgaon"], ["Pedicure", "/pedicure-gurgaon"],
-            ["Home Salon Services", "/family-guides/home-salon-services"], ["KS Nails Studio & Academy", "/ks-nails-studio-and-academy"], ["Nearby Areas & Societies", "/gurgaon-salon-near-me"],
+            ["Face Painting Events", "/face-painting-gurgaon"], ["Kids Nail Art Parties", "/kids-nail-art-party-gurgaon"], ["Home Salon Services", "/family-guides/home-salon-services"], ["KS Nails Studio & Academy", "/ks-nails-studio-and-academy"], ["Nearby Areas & Societies", "/gurgaon-salon-near-me"],
           ].map(([label, to]) => <Link key={to} to={to} className="rounded-full border bg-card px-4 py-2 text-sm font-semibold text-primary hover:underline">{label}</Link>)}
         </div>
       </section>

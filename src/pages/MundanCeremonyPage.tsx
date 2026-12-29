@@ -21,7 +21,7 @@ export default function MundanCeremonyPage() {
     { question: "Can KidSalonia provide Mundan at home?", answer: "Yes. KidSalonia now accepts advance bookings for at-home Mundan ceremony services in supported Gurgaon locations. Confirm the address, date and timing with our team before booking." },
     { question: "Can we book Mundan at the KidSalonia salon?", answer: "Yes. Mundan at Salon is available at the KidSalonia salon in Sector 67, Gurugram, near Airia Mall and Golf Course Extension Road." },
     { question: "Do you provide Mundan for babies and children?", answer: "Yes. The service is intended for babies and children, with hygiene, careful handling and family comfort kept in focus." },
-    { question: "What is the price of Mundan at KidSalonia?", answer: "Mundan at Salon costs ₹1,100. Mundan at Home (Onsite) costs ₹2,100 plus one-way conveyance. Enquire about availability within 15 km of Sector 67; confirm the address and total charges before booking." },
+    { question: "What is the price of Mundan at KidSalonia?", answer: "Mundan at Salon costs ₹1,100. Mundan at Home (Onsite) costs ₹2,100 plus one-way conveyance. Enquire about availability within 20 km of Sector 67; confirm the address and total charges before booking." },
     { question: "Should we book in advance?", answer: "Yes. Advance booking is strongly recommended for both home and salon Mundan so the team can confirm staff availability, timing and any preparation required." },
   ];
 
@@ -56,7 +56,7 @@ export default function MundanCeremonyPage() {
             <p className="text-xs font-black uppercase tracking-widest text-primary">Option 1</p>
             <h2 className="mt-2 text-3xl font-black text-slate-950">Mundan at Home (Onsite)</h2>
             <p className="mt-3 text-xl font-bold text-primary">₹2,100 + one-way conveyance</p>
-            <p className="mt-4 leading-7 text-slate-600">For families who prefer to perform the ceremony at home, our team can travel to supported Gurgaon locations by prior appointment. Enquire within 15 km of our Sector 67 salon. Home-service availability depends on the exact address, timing and staff confirmation.</p>
+            <p className="mt-4 leading-7 text-slate-600">For families who prefer to perform the ceremony at home, our team can travel to supported Gurgaon locations by prior appointment. Enquire within 20 km of our Sector 67 salon. Home-service availability depends on the exact address, timing and staff confirmation.</p>
             <ul className="mt-5 space-y-2 text-slate-700"><li>• Advance appointment and address confirmation</li><li>• Hygienic tools and careful handling</li><li>• Convenient for family ceremonies at home</li><li>• Suitable for babies and children</li></ul>
           </article>
           <article className="rounded-3xl border bg-white p-7 shadow-sm">

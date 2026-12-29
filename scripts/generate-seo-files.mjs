@@ -113,7 +113,7 @@ const llms = `# KidSalonia
 
 > KidSalonia is Gurugram's premium kids and family salon for gentle haircuts, mundan, nail art, manicure, pedicure, skin care, party grooming, and child-friendly salon experiences. KidSalonia also offers at-home waxing in Gurgaon subject to service-area and appointment availability, and Mundan ceremony both at home in supported Gurgaon locations and at the Sector 67 salon.
 
-KidSalonia is located at Ground Floor, A-19 JMD Suburbio 2, Gurugram, Haryana 122101, close to Airia Mall and Golf Course Extension Road. The website also features KS Nails Studio & Academy at 19-A, Ground Floor, JMD Suburbio 2, opposite Airia Mall, near Zudio and Croma, Gurugram, Haryana 122102. Home enquiries prioritize the 5 km neighbourhood, with wider enquiries up to 15 km checked individually. Services use child-safe products and trained stylists for babies, toddlers, kids, tweens, mothers, and families. Open Monday and Wednesday-Friday, 11:30 AM to 8:30 PM, and Saturday-Sunday, 10:30 AM to 9:00 PM. Closed Tuesdays.
+KidSalonia is located at Ground Floor, A-19 JMD Suburbio 2, Gurugram, Haryana 122101, close to Airia Mall and Golf Course Extension Road. The website also features KS Nails Studio & Academy at 19-A, Ground Floor, JMD Suburbio 2, opposite Airia Mall, near Zudio and Croma, Gurugram, Haryana 122102. Home enquiries prioritize the 5 km neighbourhood, with wider enquiries up to 20 km checked individually. Services use child-safe products and trained stylists for babies, toddlers, kids, tweens, mothers, and families. Open Monday and Wednesday-Friday, 11:30 AM to 8:30 PM, and Saturday-Sunday, 10:30 AM to 9:00 PM. Closed Tuesdays.
 
 ## Core Pages
 
@@ -132,6 +132,8 @@ ${latestBlogs}
 - Gurgaon local salon directory: ${site}/gurgaon-salon-near-me
 - Mundan at home or salon Gurgaon: ${site}/mundan-ceremony-gurgaon
 - At-home waxing Gurgaon: ${site}/waxing-gurgaon
+- Birthday and event face painting: ${site}/face-painting-gurgaon
+- Kids nail art birthday parties: ${site}/kids-nail-art-party-gurgaon
 - Franchise: ${site}/franchise
 - Franchise city directory: ${site}/franchise/cities
 - Franchise media kit: ${site}/franchise/media-kit

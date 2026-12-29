@@ -41,6 +41,8 @@ const Header = () => {
     { label: "Skin", href: "/skin" },
     { label: "Nails", href: "/nails" },
     { label: "Mundan", href: "/mundan-ceremony-gurgaon" },
+    { label: "Face Painting Events", href: "/face-painting-gurgaon" },
+    { label: "Kids Nail Art Parties", href: "/kids-nail-art-party-gurgaon" },
     { label: "Home Services", href: "/family-guides/home-salon-services" },
     { label: "KS Nails Studio", href: "/ks-nails-studio-and-academy" },
   ];

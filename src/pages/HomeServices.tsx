@@ -20,7 +20,7 @@ const otherServices = [
 
 const faqs = [
   {question:"Which home salon services can I book in Gurgaon?",answer:"KidSalonia accepts home waxing and Mundan requests. Manicure, pedicure, nail art, extensions, facial, threading and other home grooming requests are subject to individual service and staff confirmation."},
-  {question:"Do you cover my society within 5 km of Airia Mall?",answer:"We prioritize enquiries in the 5 km area around JMD Suburbio 2, Sector 67. Customers farther away may enquire within our existing 15 km target area. The exact location, route and travel charges must be confirmed before a visit."},
+  {question:"Do you cover my society within 5 km of Airia Mall?",answer:"We prioritize enquiries in the 5 km area around JMD Suburbio 2, Sector 67. Customers farther away may enquire within our existing 20 km target area. The exact location, route and travel charges must be confirmed before a visit."},
   {question:"How much is Mundan at home?",answer:"Mundan at Home (Onsite) costs ₹2,100 plus one-way conveyance, subject to availability. Mundan at Salon costs ₹1,100."},
   {question:"Where is KS Nails Studio & Academy?",answer:KS_STUDIO_ADDRESS+". You can enquire about studio nail services or academy availability through the website enquiry team."},
   {question:"How do I confirm a home appointment?",answer:"Select your requested service and enter your sector or society. Send a WhatsApp enquiry to KidSalonia and wait for confirmation of the date, staff availability, visit charges and total price."},
@@ -45,7 +45,7 @@ export default function HomeServices() {
               <a href="#home-service-enquiry" className="rounded-full bg-primary px-6 py-3 font-bold text-white">Request home service</a>
               <Link to={KS_STUDIO_PATH} className="rounded-full border border-primary bg-white px-6 py-3 font-bold text-primary">Explore KS Nails Studio</Link>
             </div>
-            <p className="mt-5 text-sm font-medium text-slate-600">Priority: nearby families within 5 km of Sector 67. Enquiries beyond this area up to 15 km are checked individually.</p>
+            <p className="mt-5 text-sm font-medium text-slate-600">Priority: nearby families within 5 km of Sector 67. Enquiries beyond this area up to 20 km are checked individually.</p>
           </div>
           <div id="home-service-enquiry" className="scroll-mt-40"><HomeServiceEnquiry /></div>
         </div>
@@ -53,6 +53,7 @@ export default function HomeServices() {
       <section className="mx-auto max-w-6xl px-5 py-12">
         <h2 className="text-3xl font-black">Book these home services</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">{homeServices.map(service=><article key={service.title} className="rounded-3xl border bg-card p-6"><span aria-hidden="true" className="text-3xl">{service.icon}</span><h3 className="mt-3 text-xl font-extrabold">{service.title}</h3><p className="mt-2 leading-7 text-muted-foreground">{service.text}</p><Link className="mt-4 inline-block font-bold text-primary underline" to={service.link}>{service.label}</Link></article>)}</div>
+        <h2 className="mt-12 text-3xl font-black">Birthday parties &amp; event services</h2><div className="mt-5 grid gap-4 sm:grid-cols-2"><Link to="/face-painting-gurgaon" className="rounded-3xl border bg-card p-6"><span aria-hidden="true" className="text-3xl">🎨</span><h3 className="mt-3 text-xl font-bold">Face painting events</h3><p className="mt-2 text-muted-foreground">Birthday parties, school carnivals and society celebrations.</p></Link><Link to="/kids-nail-art-party-gurgaon" className="rounded-3xl border bg-card p-6"><span aria-hidden="true" className="text-3xl">💅</span><h3 className="mt-3 text-xl font-bold">Kids nail art parties</h3><p className="mt-2 text-muted-foreground">Request a nail art counter or mini pamper party at your venue.</p></Link></div>
         <h2 className="mt-12 text-3xl font-black">Other home-service requests</h2>
         <p className="mt-2 text-muted-foreground">These are enquiry options; our team will confirm whether the requested service can be provided at your address.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{otherServices.map(service=><article key={service.title} className="rounded-3xl border bg-card p-5"><span aria-hidden="true" className="text-3xl">{service.icon}</span><h3 className="mt-3 text-lg font-extrabold">{service.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{service.text}</p></article>)}</div>

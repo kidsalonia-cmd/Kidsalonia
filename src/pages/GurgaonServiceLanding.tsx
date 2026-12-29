@@ -256,7 +256,7 @@ const GurgaonServiceLanding = ({ service }: { service: GurgaonServiceKey }) => {
           <div className="container mx-auto max-w-6xl px-4">
             <h2 className="mb-6 text-3xl font-bold">Related services</h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[...config.related, ...(service === "kids-haircut" ? [] : [{ label: "KS Nails Studio & Academy", to: "/ks-nails-studio-and-academy" }, {label:"Home nail care enquiries",to:"/family-guides/home-salon-services"}])].map((item) => (
+              {[...config.related, ...(service === "kids-haircut" ? [] : [{ label: "KS Nails Studio & Academy", to: "/ks-nails-studio-and-academy" }, {label:"Home nail care enquiries",to:"/family-guides/home-salon-services"}, {label:"Kids nail art birthday parties",to:"/kids-nail-art-party-gurgaon"}, {label:"Face painting events",to:"/face-painting-gurgaon"}])].map((item) => (
                 <Link key={item.to} to={item.to} className="rounded-2xl border bg-background p-5 font-semibold hover:border-primary hover:text-primary">
                   {item.label}
                 </Link>

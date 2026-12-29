@@ -17,13 +17,12 @@ export default function SocialMedia() {
           </p>
         </section>
 
-        <GallerySection />
-
         <section className="border-t border-pink-100">
           <Suspense fallback={<div className="py-20 text-center font-semibold text-primary">Loading latest Instagram moments…</div>}>
             <InstagramFeed />
           </Suspense>
         </section>
+        <GallerySection />
       </main>
       <Footer />
     </div>

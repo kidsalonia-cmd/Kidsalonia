@@ -15,6 +15,8 @@ const services = [
   ["Gel & Acrylic Nail Extensions", "/nails"],
   ["Hair Styling & Hair Spa", "/hair"],
   ["At-Home Waxing", "/waxing-gurgaon"],
+  ["Birthday & Event Face Painting", "/face-painting-gurgaon"],
+  ["Kids Nail Art Birthday Parties", "/kids-nail-art-party-gurgaon"],
   ["Home Salon Enquiries", "/family-guides/home-salon-services"],
   ["KS Nails Studio & Academy", "/ks-nails-studio-and-academy"],
 ] as const;
@@ -26,7 +28,7 @@ const localities = [
 
 const faqs = [
   { question: "Where is KidSalonia located in Gurgaon?", answer: "KidSalonia is at Ground Floor, A-19 JMD Suburbio 2, Sector 67, Gurugram, Haryana 122101, near Airia Mall and Golf Course Extension Road." },
-  { question: "Can I request a salon appointment from my society?", answer: "Yes. Families from Gurgaon sectors and societies can book at our Sector 67 salon. For selected home services, enquire within 15 km and confirm availability, travel distance, charges and timing with the team." },
+  { question: "Can I request a salon appointment from my society?", answer: "Yes. Families from Gurgaon sectors and societies can book at our Sector 67 salon. For selected home services, enquire within 20 km and confirm availability, travel distance, charges and timing with the team." },
   { question: "What is the price for Mundan at home or at the salon?", answer: "Mundan at Salon is ₹1,100. Mundan at Home (Onsite) is ₹2,100 plus one-way conveyance, subject to confirmed location and staff availability." },
 ];
 
@@ -36,13 +38,13 @@ export default function GurgaonLocalSalon() {
   const filtered = nearby.filter((name) => name.toLowerCase().includes(query.trim().toLowerCase()));
   const whatsapp = "https://wa.me/918130307036?text=" + encodeURIComponent("Hi KidSalonia, please confirm salon or home-service availability for my area" + (query.trim() ? ": " + query.trim() : "") + ".");
   return <div className="min-h-screen bg-background">
-    <SEO title="Kids & Family Salon Near You in Gurgaon | KidSalonia" description="Find kids haircuts, baby first haircut, nail art, manicure, pedicure and Mundan near Sector 67, Gurgaon. Enquire about home services within 15 km." canonical={`${BASE_URL}/gurgaon-salon-near-me`} jsonLd={[localBusinessSchema, createFAQSchema(faqs), createBreadcrumbSchema([{name:"Home",url:BASE_URL},{name:"Gurgaon Salon Near Me",url:`${BASE_URL}/gurgaon-salon-near-me`}])]} />
+    <SEO title="Kids & Family Salon Near You in Gurgaon | KidSalonia" description="Find kids haircuts, baby first haircut, nail art, manicure, pedicure and Mundan near Sector 67, Gurgaon. Enquire about home services within 20 km." canonical={`${BASE_URL}/gurgaon-salon-near-me`} jsonLd={[localBusinessSchema, createFAQSchema(faqs), createBreadcrumbSchema([{name:"Home",url:BASE_URL},{name:"Gurgaon Salon Near Me",url:`${BASE_URL}/gurgaon-salon-near-me`}])]} />
     <Header />
     <main>
       <section className="bg-gradient-to-br from-pink-50 via-white to-sky-50 px-5 py-16 md:py-24">
         <div className="mx-auto max-w-6xl">
           <h1 className="max-w-4xl text-4xl font-black tracking-tight text-slate-950 md:text-6xl">Kids &amp; Family Salon Near You in Gurgaon</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">Visit KidSalonia in Sector 67 near Airia Mall for children's haircuts, first haircuts, nail art, manicure and pedicure. We welcome families from Sohna Road, Golf Course Extension Road, SPR, DLF and nearby residential communities. Our first priority is the 5 km neighbourhood around Sector 67, with wider home enquiries up to 15 km. Visit KS Nails Studio &amp; Academy opposite Airia Mall for nail studio enquiries. Availability and conveyance depend on your specific address and appointment.</p>
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">Visit KidSalonia in Sector 67 near Airia Mall for children's haircuts, first haircuts, nail art, manicure and pedicure. We welcome families from Sohna Road, Golf Course Extension Road, SPR, DLF and nearby residential communities. Our first priority is the 5 km neighbourhood around Sector 67, with wider home enquiries up to 20 km. Visit KS Nails Studio &amp; Academy opposite Airia Mall for nail studio enquiries. Availability and conveyance depend on your specific address and appointment.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/book" className="rounded-full bg-primary px-6 py-3 font-bold text-white">Book Appointment</Link>
             <Link to="/find-us" className="rounded-full border border-primary px-6 py-3 font-bold text-primary">Directions</Link>
@@ -57,7 +59,7 @@ export default function GurgaonLocalSalon() {
       <section className="mx-auto max-w-6xl px-5 py-10">
         <h2 className="text-3xl font-black">Visiting from your sector or residential society?</h2>
         <div className="mt-4 rounded-2xl border bg-card p-4"><h3 className="font-bold">5 km priority areas around JMD Suburbio 2</h3><p className="mt-2 text-sm text-muted-foreground">Start with Sector 67, 67A, 68, 66, Sohna Road, Ramgarh, Badshahpur and nearby societies. Individual distances are not verified. <Link to="/family-guides/home-salon-services" className="font-bold text-primary underline">View home-service options</Link>.</p></div>
-        <p className="mt-3 max-w-3xl text-muted-foreground">Search your sector, society, road or landmark below. This directory helps you plan your visit or ask about service availability; it is not a list of branches or a guarantee that every listed address falls within 15 km.</p>
+        <p className="mt-3 max-w-3xl text-muted-foreground">Search your sector, society, road or landmark below. This directory helps you plan your visit or ask about service availability; it is not a list of branches or a guarantee that every listed address falls within 20 km.</p>
         <label htmlFor="salon-locality" className="mt-5 block font-semibold">Enter your area</label>
         <div className="mt-2 flex flex-wrap gap-3">
           <input id="salon-locality" value={query} onChange={(e)=>setQuery(e.target.value)} placeholder="e.g. Sector 67, M3M Golf Estate" className="min-w-0 flex-1 rounded-xl border bg-background p-3" />

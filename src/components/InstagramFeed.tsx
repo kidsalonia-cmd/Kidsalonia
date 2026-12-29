@@ -5,6 +5,8 @@ import { instagramPosts, type InstagramPost } from "@/data/instagram-posts";
 import { getBookingPath } from "@/lib/booking";
 import KidsStickers from "@/components/KidsStickers";
 
+const LIVE_FEED_URL = "https://ai.kidsalonia.com/api/public/instagram-media";
+const LIVE_REFRESH_MS = 5 * 60 * 1000;
 const INSTAGRAM_PROFILE_URL = "https://www.instagram.com/kidsalonia";
 const INSTAGRAM_EMBED_SCRIPT_SRC = "https://www.instagram.com/embed.js";
 const INSTAGRAM_EMBED_SCRIPT_ID = "instagram-embed-script";
@@ -76,7 +78,7 @@ const FeaturedReelFallback = ({ post }: { post: InstagramPost }) => {
           <Play className="h-12 w-12" fill="currentColor" aria-hidden="true" />
           <span className="font-bold">Watch this featured KidSalonia Reel on Instagram</span>
         </div>
-        {!imageFailed && (
+        {!imageFailed && post.thumbnailUrl && (
           <img
             src={post.thumbnailUrl}
             alt={post.caption}
@@ -240,7 +242,7 @@ const InstagramCard = ({ post, index }: { post: InstagramPost; index: number }) 
             <Instagram className="h-12 w-12" aria-hidden="true" />
             <span className="text-sm font-bold">View this KidSalonia moment on Instagram</span>
           </div>
-          {!imageFailed && (
+          {!imageFailed && post.thumbnailUrl && (
             <img
               src={post.thumbnailUrl}
               alt={post.caption}
@@ -277,10 +279,40 @@ const InstagramCard = ({ post, index }: { post: InstagramPost; index: number }) 
   );
 };
 
-const InstagramFeed = ({ posts = instagramPosts }: InstagramFeedProps) => {
-  const visiblePosts = posts.slice(0, 6);
-  const featuredReels = posts
-    .filter((post) => post.featured && post.mediaType === "reel")
+const InstagramFeed = ({ posts }: InstagramFeedProps) => {
+  const [livePosts, setLivePosts] = useState<InstagramPost[] | null>(null);
+  const [feedState, setFeedState] = useState<"loading" | "live" | "fallback">("loading");
+  useEffect(() => {
+    if (posts !== undefined) return;
+    let active = true;
+    let controller: AbortController | undefined;
+    let busy = false;
+    const refresh = async () => {
+      if (busy || document.visibilityState === "hidden") return;
+      busy = true;
+      controller = new AbortController();
+      const timeout = setTimeout(() => controller?.abort(), 12000);
+      try {
+        const result = await fetch(LIVE_FEED_URL, {signal: controller.signal, credentials: "omit"});
+        if (!result.ok) throw new Error("Feed unavailable");
+        const data = await result.json();
+        if (!Array.isArray(data.posts)) throw new Error("Invalid feed");
+        const next: InstagramPost[] = data.posts.filter((p: InstagramPost) => typeof p.postUrl === "string" && /^https:\/\/www\.instagram\.com\//.test(p.postUrl) && typeof p.caption === "string" && typeof p.thumbnailUrl === "string" && ["image","carousel","reel"].includes(p.mediaType)).slice(0,24);
+        if (active) { setLivePosts(next); setFeedState("live"); }
+      } catch {
+        if (active) setFeedState("fallback");
+      } finally { clearTimeout(timeout); busy = false; }
+    };
+    void refresh();
+    const timer = setInterval(refresh, LIVE_REFRESH_MS);
+    document.addEventListener("visibilitychange", refresh);
+    return () => { active = false; clearInterval(timer); controller?.abort(); document.removeEventListener("visibilitychange", refresh); };
+  }, [posts]);
+  const feedPosts = posts ?? livePosts ?? instagramPosts;
+  const liveSelection = new Set([...feedPosts.filter(p => p.mediaType !== "reel").slice(0,6), ...feedPosts.filter(p => p.mediaType === "reel").slice(0,6)]);
+  const visiblePosts = livePosts && posts === undefined ? feedPosts.filter(p=>liveSelection.has(p)) : feedPosts.slice(0,6);
+  const featuredReels = feedPosts
+    .filter((post) => post.mediaType === "reel" && (livePosts && posts === undefined ? true : post.featured))
     .slice(0, 2);
 
   return (
@@ -301,8 +333,9 @@ const InstagramFeed = ({ posts = instagramPosts }: InstagramFeedProps) => {
             Follow the Fun on Instagram
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-            Discover recent kids haircuts, nail art, cheerful transformations, celebrations and real salon experiences from KidSalonia in Gurugram.
+            Discover kids haircuts, nail art, cheerful transformations, celebrations and real salon experiences from KidSalonia in Gurugram.
           </p>
+          {posts === undefined && feedState !== "loading" && <p className="mt-3 text-sm font-medium text-muted-foreground">{feedState === "live" ? "Latest Instagram posts and reels" : livePosts ? "Previously retrieved Instagram posts — refreshing when available" : "Featured gallery · Visit Instagram for the newest posts"}</p>}
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
             <a
               href={INSTAGRAM_PROFILE_URL}
@@ -336,10 +369,10 @@ const InstagramFeed = ({ posts = instagramPosts }: InstagramFeedProps) => {
           <div className="mt-12" aria-labelledby="featured-reels-title">
             <div className="mb-7 text-center">
               <h3 id="featured-reels-title" className="text-2xl font-extrabold text-foreground sm:text-3xl">
-                Featured Reels
+                {livePosts && posts === undefined ? "Latest Reels" : "Featured Reels"}
               </h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground sm:text-base">
-                Press play to see recent KidSalonia transformations and salon moments.
+                Watch KidSalonia transformations and salon moments. If an embed is unavailable, open the reel directly on Instagram.
               </p>
             </div>
             <div className={`grid gap-6 ${featuredReels.length > 1 ? "md:grid-cols-2" : ""}`}>
