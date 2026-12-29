@@ -30,8 +30,8 @@ type ServiceConfig = {
 const configs: Record<GurgaonServiceKey, ServiceConfig> = {
   "kids-haircut": {
     slug: "kids-haircut-gurgaon",
-    title: "Kids Haircut in Gurgaon | Children's Cuts at KidSalonia",
-    h1: "Kids Haircut & Children's Cuts in Gurgaon",
+    title: "Kids Haircut in Gurgaon | Boys, Girls & Toddlers | KidSalonia",
+    h1: "Kids Haircuts in Gurgaon for Babies, Toddlers, Boys & Girls",
     description:
       "Book a kids haircut in Gurgaon at KidSalonia, Sector 67. Children's cuts for babies, toddlers, boys and girls, plus first haircut and mundan services near Airia Mall.",
     eyebrow: "Dedicated kids salon in Sector 67, Gurugram",
@@ -48,7 +48,7 @@ const configs: Record<GurgaonServiceKey, ServiceConfig> = {
     related: [
       { label: "Kids Hair Services & Prices", to: "/hair" },
       { label: "Baby First Haircut", to: "/baby-first-haircut" },
-      { label: "Mundan Ceremony", to: "/mundan-ceremony-gurgaon" },
+      { label: "Mundan at Home or Salon", to: "/mundan-ceremony-gurgaon" },
       { label: "Kids Salon Sector 67", to: "/kids-salon-sector-67-gurugram" },
     ],
     faqs: [
@@ -60,7 +60,7 @@ const configs: Record<GurgaonServiceKey, ServiceConfig> = {
       {
         question: "Do you offer a baby's first haircut?",
         answer:
-          "Yes. Baby first haircut appointments are available, along with full head shave and mundan services. Advance booking is recommended.",
+          "Yes. Baby first haircut appointments are available, along with Mundan at the salon or at home. Advance booking is recommended.",
       },
       {
         question: "Where is KidSalonia in Gurgaon?",
@@ -76,13 +76,13 @@ const configs: Record<GurgaonServiceKey, ServiceConfig> = {
   },
   "nail-art": {
     slug: "nail-art-gurgaon",
-    title: "Nail Art in Gurgaon | Kids, Teens & Moms | KidSalonia",
-    h1: "Nail Art in Gurgaon",
+    title: "Nail Art in Gurgaon | Kids & Adult Nail Studio | KidSalonia",
+    h1: "Kids & Adult Nail Art in Gurgaon",
     description:
-      "Book nail art in Gurgaon at KidSalonia, Sector 67. Creative nail designs for kids, teens and moms with manicure and pedicure options near Airia Mall.",
+      "Book nail art in Gurgaon at KidSalonia, Sector 67. Creative nail designs for kids and adults, gel nails, acrylic nail extensions and manicure options near Airia Mall.",
     eyebrow: "Nail salon services at KidSalonia Gurugram",
     intro:
-      "KidSalonia offers nail art for kids, teens and moms, from simple colour and playful designs to occasion-ready looks. Our nail services are available at the same Sector 67 salon, making it easy for families to combine hair and nail appointments in one visit.",
+      "KidSalonia offers nail art for kids, teens and moms, from simple colours and playful designs to occasion-ready looks. Adults can also enquire about gel nail polish and acrylic nail extensions. Our nail services are available at the same Sector 67 salon, making it easy for families to combine hair and nail appointments in one visit.",
     serviceType: "Nail Art",
     benefits: [
       "Kids nail art and age-appropriate designs",
@@ -93,7 +93,7 @@ const configs: Record<GurgaonServiceKey, ServiceConfig> = {
     ],
     related: [
       { label: "Nail Services & Prices", to: "/nails" },
-      { label: "Kids Nail Art", to: "/kids-nail-art" },
+      { label: "Gel Nail Extensions", to: "/gel-nail-extension-gurgaon" },
       { label: "Manicure in Gurgaon", to: "/manicure-gurgaon" },
       { label: "Pedicure in Gurgaon", to: "/pedicure-gurgaon" },
     ],
@@ -117,8 +117,8 @@ const configs: Record<GurgaonServiceKey, ServiceConfig> = {
   },
   manicure: {
     slug: "manicure-gurgaon",
-    title: "Manicure in Gurgaon | Kids & Family Nail Care | KidSalonia",
-    h1: "Manicure in Gurgaon",
+    title: "Manicure in Gurgaon | Kids & Adults | KidSalonia",
+    h1: "Manicure for Kids & Adults in Gurgaon",
     description:
       "Book a manicure in Gurgaon at KidSalonia, Sector 67. Hygienic hand and nail care for kids, teens and moms with optional nail art near Airia Mall.",
     eyebrow: "Manicure and nail care in Sector 67",
@@ -151,8 +151,8 @@ const configs: Record<GurgaonServiceKey, ServiceConfig> = {
   },
   pedicure: {
     slug: "pedicure-gurgaon",
-    title: "Pedicure in Gurgaon | Kids & Family Foot Care | KidSalonia",
-    h1: "Pedicure in Gurgaon",
+    title: "Pedicure in Gurgaon | Kids & Adults | KidSalonia",
+    h1: "Pedicure for Kids & Adults in Gurgaon",
     description:
       "Book a pedicure in Gurgaon at KidSalonia, Sector 67. Comfortable, hygienic foot and nail grooming for kids, teens and moms near Airia Mall.",
     eyebrow: "Pedicure and family nail care in Sector 67",
@@ -232,6 +232,7 @@ const GurgaonServiceLanding = ({ service }: { service: GurgaonServiceKey }) => {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to={`/book?service=${encodeURIComponent(config.serviceType)}`} className="rounded-full bg-primary px-7 py-3 font-semibold text-primary-foreground">Book Appointment</Link>
               <a href="tel:+918130307036" className="rounded-full border border-primary px-7 py-3 font-semibold text-primary">Call 81303 07036</a>
+              <a href="tel:+919773864949" className="rounded-full border border-primary px-7 py-3 font-semibold text-primary">Call 97738 64949</a>
             </div>
           </div>
         </section>
@@ -247,7 +248,7 @@ const GurgaonServiceLanding = ({ service }: { service: GurgaonServiceKey }) => {
             <h2 className="mb-4 text-2xl font-bold">Visit KidSalonia</h2>
             <p className="text-muted-foreground">Ground Floor, A-19 JMD Suburbio 2, Sector 67, Gurugram, Haryana 122101</p>
             <p className="mt-3 text-muted-foreground">Near Airia Mall and Golf Course Extension Road.</p>
-            <p className="mt-3 text-muted-foreground">Call before travelling to confirm service availability and appointment timing.</p>
+            <p className="mt-3 text-muted-foreground">Coming from Sohna Road, Golf Course Extension Road, SPR or a nearby society? <Link className="font-semibold text-primary underline" to="/gurgaon-salon-near-me">Explore our local area guide</Link> and confirm your appointment before travelling.</p>
           </div>
         </section>
 

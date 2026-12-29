@@ -44,18 +44,10 @@ export default function WaxingServicePage() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title={`Waxing Near Me ${locality} | At-Home Waxing Gurgaon | KidSalonia`}
-        description={`Book KidSalonia at-home waxing in ${locality}, Gurgaon. Confirm home-service availability for your sector, society or road and reserve an appointment.`}
+        title={isLocal ? `Home Waxing Near ${locality} | KidSalonia` : "Waxing at Home in Gurgaon | KidSalonia"}
+        description="Enquire about at-home waxing in Gurgaon within 15 km of KidSalonia Sector 67. Confirm availability, travel charges and your preferred appointment."
         canonical={canonical}
-        keywords={[
-          "waxing near me",
-          "waxing at home Gurgaon",
-          "home waxing Gurgaon",
-          `waxing near ${locality}`,
-          `home waxing ${locality}`,
-          "salon home service Gurgaon",
-        ]}
-        schemas={[
+        jsonLd={[
           localBusinessSchema,
           createFAQSchema(faqs),
           createBreadcrumbSchema([
@@ -71,10 +63,10 @@ export default function WaxingServicePage() {
           <div className="mx-auto max-w-6xl">
             <p className="text-sm font-black uppercase tracking-[0.18em] text-primary">New KidSalonia Home Service</p>
             <h1 className="mt-3 max-w-4xl text-4xl font-black tracking-tight text-slate-950 md:text-6xl">
-              At-Home Waxing Near {locality}, Gurgaon
+              {isLocal ? `At-Home Waxing Near ${locality}, Gurgaon` : "Waxing at Home in Gurgaon"}
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">
-              KidSalonia now accepts at-home waxing enquiries across Gurgaon. Share your sector, society or road and preferred timing; our team will confirm whether home service is available for your location.
+              KidSalonia accepts at-home waxing enquiries within 15 km of its Sector 67 salon in Gurgaon. Share your sector, society or road and preferred timing; our team will confirm whether home service is available for your location.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#25D366] px-6 py-3 font-bold text-white">Book Waxing on WhatsApp</a>

@@ -110,8 +110,8 @@ const Nails = () => {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <SEO
-        title="Acrylic Nail Extensions & Nail Extensions Near Me | Gel Nails, Kids Nail Art | KidSalonia"
-        description="Best acrylic nail extensions in Gurugram. Looking for nail extensions near me? KidSalonia offers acrylic nails, gel nail extensions, nail art & kids nail art from ₹99."
+        title="Nail Extensions, Nail Art & Gel Nails Gurgaon | KidSalonia"
+        description="Book acrylic and gel nail extensions, nail art, manicures and pedicures for kids and adults at KidSalonia nail studio, Sector 67 Gurgaon near Airia Mall."
         canonical="https://www.kidsalonia.com/nails"
         jsonLd={[localBusinessSchema, nailsServiceSchema, createFAQSchema(nailsFAQs)]}
       />
@@ -123,7 +123,7 @@ const Nails = () => {
         <img src={nailsHeroBanner} alt="premium kids nail salon manicure" className="w-full h-full object-cover" loading="eager" />
         <div className="absolute inset-0 bg-black/45 flex flex-col items-center justify-center text-center px-4">
           <p className="text-white/90 text-lg font-semibold mb-2">KidSalonia</p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4">Acrylic Nail Extensions & Nail Art Near Me</h1>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4">Nail Extensions &amp; Nail Art in Gurgaon</h1>
           <p className="text-white/80 text-base md:text-lg max-w-2xl">Looking for <strong>acrylic nail extensions</strong> or <strong>nail extensions near me</strong>? KidSalonia offers premium acrylic nails, gel nail extensions, trendy nail art designs for women — plus safe, colourful nail art for kids in Gurugram.</p>
           <Link to="/book?service=nail-art" className="mt-6 bg-primary text-primary-foreground font-bold px-8 py-3 rounded-full text-base hover:opacity-90 transition">Book Now</Link>
         </div>

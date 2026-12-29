@@ -199,7 +199,7 @@ const getServicePageContent = (category: string, serviceType: string) => {
       return {
         heading: `${serviceType} with hygiene and gentle handling in focus`,
         intro: "Mundan and first-haircut appointments are important family moments, so parents often prioritise cleanliness, patience and careful handling.",
-        detail: "KidSalonia provides a calm salon setting for baby and child mundan services. Families can call before the appointment to discuss timing, preparation and any questions about the service.",
+        detail: "KidSalonia provides Mundan at its Sector 67 salon for ₹1,100 and advance-booked Mundan at home for ₹2,100 plus one-way conveyance. Enquire about home service within 15 km and confirm staff availability, exact address and charges before booking.",
         expectations: [
           "A brief discussion with parents before beginning",
           "Clean equipment and careful handling throughout the service",

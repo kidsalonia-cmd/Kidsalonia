@@ -81,7 +81,7 @@ const gurgaonLocalEntry = { path: "/gurgaon-salon-near-me", lastmod: new Date().
 const waxingEntry = { path: "/waxing-gurgaon", lastmod: new Date().toISOString().slice(0, 10), priority: "0.9", changefreq: "weekly" };
 const mundanEntry = { path: "/mundan-ceremony-gurgaon", lastmod: new Date().toISOString().slice(0, 10), priority: "0.9", changefreq: "weekly" };
 
-const familyGuideEntries = ["first-haircut", "family-nail-care", "family-mundan", "society-salon-visit"].map(slug => ({ path: `/family-guides/${slug}`, lastmod: "2026-12-04", priority: "0.8", changefreq: "monthly" }));
+const familyGuideEntries = ["first-haircut", "family-nail-care", "family-mundan", "society-salon-visit", "home-salon-services"].map(slug => ({ path: `/family-guides/${slug}`, lastmod: "2026-12-29", priority: "0.8", changefreq: "monthly" }));
 
 const routes = uniqueByPath([
   ...registryEntries, ...serviceEntries, ...familyGuideEntries, gurgaonLocalEntry, waxingEntry, mundanEntry,
@@ -126,14 +126,15 @@ ${latestBlogs}
 ## Contact
 
 - Website: ${site}
-- Booking: ${site}/contact-us
+- Booking: ${site}/book
+- Home salon enquiries: ${site}/family-guides/home-salon-services
 - Gurgaon local salon directory: ${site}/gurgaon-salon-near-me
 - Mundan at home or salon Gurgaon: ${site}/mundan-ceremony-gurgaon
 - At-home waxing Gurgaon: ${site}/waxing-gurgaon
 - Franchise: ${site}/franchise
 - Franchise city directory: ${site}/franchise/cities
 - Franchise media kit: ${site}/franchise/media-kit
-- Phone: +91 8130307036
+- Phone: +91 8130307036 or +91 9773864949
 - Location: Ground Floor, A-19 JMD Suburbio 2, Gurugram, Haryana 122101
 `;
 

@@ -234,8 +234,8 @@ const Franchise = () => {
   return (
     <>
       <SEO
-        title="KidSalonia | Kids Salon Franchise & Business Opportunity in India"
-        description="Explore opening a KidSalonia kids salon franchise anywhere in India, including residential societies, townships, high streets and malls. Apply for location evaluation and setup support."
+        title="Kids Salon Franchise in India | Open a Salon | KidSalonia"
+        description="Explore a kids salon franchise in India. Enquire about investment, training and setup support for your proposed residential society, township, high street or mall location."
         canonical={`${BASE_URL}/franchise`}
         jsonLd={[
           organizationSchema,
@@ -785,7 +785,7 @@ const Franchise = () => {
                   </p>
 
                   <div className="mt-7 flex flex-wrap gap-2">
-                    {locationOptions.slice(0, -1).map((location) => (
+                    {["Gurugram", "Delhi NCR", "Mumbai", "Bengaluru", "Hyderabad", "Pune", "Chandigarh", "Other Indian cities"].map((location) => (
                       <span
                         key={location}
                         className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium"

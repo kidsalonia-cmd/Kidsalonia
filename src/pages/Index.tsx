@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import HeroBanner from "@/components/HeroBanner";
 import WeeklyBanner from "@/components/WeeklyBanner";
@@ -35,7 +36,7 @@ const homepageFAQs = [
   { question: "What services does KidSalonia offer?", answer: "KidSalonia offers kids haircuts, baby first haircut, mundan, hair styling, nail art, nail extensions, manicure, pedicure, hairdresser services and family salon services." },
   { question: "Where is KidSalonia located?", answer: "KidSalonia is located at Ground Floor, A-19 JMD Suburbio 2, Gurugram, Haryana 122101, near Airia Mall and Golf Course Extension Road." },
   { question: "How much does a kids haircut cost at KidSalonia?", answer: "Boys haircuts start from ₹299 and girls haircuts start from ₹499. For updated prices on mundan, nail art, manicure and pedicure, call +91 81303 07036 or +91 97738 64949." },
-  { question: "Does KidSalonia provide mundan services?", answer: "Yes. KidSalonia provides hygienic mundan and baby first haircut services in a safe and comfortable kids salon environment." },
+  { question: "Does KidSalonia provide mundan services?", answer: "Yes. Mundan at the salon is ₹1,100; Mundan at home is ₹2,100 plus one-way conveyance, subject to availability. Contact us to confirm your appointment." },
 ];
 
 const homepageServiceSchema = createServiceSchema({
@@ -51,8 +52,8 @@ const Index = () => {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <SEO
-        title="KidSalonia | Kids Salon, Haircuts, Nail Art & Mundan in Gurgaon"
-        description="KidSalonia is Gurugram’s trusted kids salon and nail art studio for kids haircuts, baby first haircut, mundan, manicure, pedicure and hairdresser services near Airia Mall."
+        title="Kids Salon in Gurgaon | Haircuts, Nails & Mundan | KidSalonia"
+        description="Book kids haircuts, baby first haircuts, nail art, manicure, pedicure and Mundan at KidSalonia, Sector 67 Gurgaon near Airia Mall. Home service enquiries welcome."
         canonical={`${BASE_URL}/`}
         jsonLd={[organizationSchema, websiteSchema, localBusinessSchema, homepageServiceSchema, createFAQSchema(homepageFAQs), homepageBreadcrumbSchema]}
       />
@@ -64,8 +65,15 @@ const Index = () => {
       <RealExperiencesSection />
       <IntroSection />
       <section className="mx-auto max-w-4xl px-6 py-6 text-center">
-        <h2 className="text-xl font-bold">Find KidSalonia in Gurgaon</h2>
-        <p className="mt-2 text-muted-foreground">Looking for Kid Salonia or Kids Salonia? You are in the right place. KidSalonia is a kids and family salon in Sector 67, Gurugram, near Airia Mall, offering haircuts, nail art, manicure, pedicure and Mundan at the salon or at home.</p>
+        <h2 className="text-2xl font-bold">Kids &amp; Family Salon Near You in Gurgaon</h2>
+        <p className="mt-2 text-muted-foreground">Looking for Kid Salonia or Kids Salonia? Visit KidSalonia at A-19 JMD Suburbio 2, Sector 67, near Airia Mall. We welcome families from Sohna Road, Golf Course Extension Road, Southern Peripheral Road and nearby residential communities. Enquire about selected at-home services within 15 km; availability and travel charges are confirmed before booking.</p>
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
+          {[
+            ["Kids Haircuts", "/kids-haircut-gurgaon"], ["Baby First Haircut", "/baby-first-haircut"], ["Mundan at Home or Salon", "/mundan-ceremony-gurgaon"],
+            ["Nail Art", "/nail-art-gurgaon"], ["Manicure", "/manicure-gurgaon"], ["Pedicure", "/pedicure-gurgaon"],
+            ["Home Salon Services", "/family-guides/home-salon-services"], ["Nearby Areas & Societies", "/gurgaon-salon-near-me"],
+          ].map(([label, to]) => <Link key={to} to={to} className="rounded-full border bg-card px-4 py-2 text-sm font-semibold text-primary hover:underline">{label}</Link>)}
+        </div>
       </section>
       <HairSection />
       <NailsSection />
@@ -80,6 +88,15 @@ const Index = () => {
         <Suspense fallback={<div className="flex min-h-96 items-center justify-center bg-gradient-to-b from-white via-pink-50/70 to-orange-50 font-semibold text-primary" role="status">Loading Instagram&hellip;</div>}>
           <InstagramFeed />
         </Suspense>
+      </section>
+      <section className="mx-auto max-w-5xl px-6 py-10">
+        <h2 className="text-2xl font-bold">Questions about your salon visit</h2>
+        <div className="mt-4 grid gap-3 md:grid-cols-2">{homepageFAQs.map(({ question, answer }) => (
+          <details key={question} className="rounded-xl border bg-card p-4">
+            <summary className="cursor-pointer font-semibold">{question}</summary>
+            <p className="mt-2 text-sm text-muted-foreground">{answer}</p>
+          </details>
+        ))}</div>
       </section>
       <SocialProofWidget />
       <div id="find-us" className="scroll-mt-40"><Footer /></div>

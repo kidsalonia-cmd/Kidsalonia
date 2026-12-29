@@ -25,7 +25,9 @@ const ORGANIZATION_ID = `${BASE_URL}/#organization`;
 const coreServiceNames = [
   "Kids Haircut",
   "Baby First Haircut",
-  "Mundan Ceremony",
+  "Mundan at Salon",
+  "Mundan at Home (Onsite)",
+  "At-Home Waxing",
   "Children's Hair Styling",
   "Nail Art",
   "Nail Extensions",
@@ -40,17 +42,10 @@ const serviceAreaNames = [
   "Gurgaon",
   "Sohna Road",
   "Golf Course Extension Road",
+  "Sector 67",
+  "Southern Peripheral Road",
   "New Gurgaon",
   "DLF Gurugram",
-  "Manesar",
-  "Sohna",
-  "Faridabad",
-  "South Delhi",
-  "Dwarka",
-  "Noida",
-  "Greater Noida",
-  "Ghaziabad",
-  "Delhi NCR",
 ];
 
 const SEO = ({
@@ -96,8 +91,6 @@ const SEO = ({
 
       <meta name="geo.region" content="IN-HR" />
       <meta name="geo.placename" content="Gurugram" />
-      <meta name="geo.position" content="28.5035;77.0386" />
-      <meta name="ICBM" content="28.5035, 77.0386" />
 
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
@@ -181,7 +174,7 @@ export const localBusinessSchema = {
   name: BUSINESS_NAME,
   alternateName: [...BRAND_ALTERNATE_NAMES, "KidSalonia Kids Salon & Nail Studio"],
   description:
-    "KidSalonia is a child-friendly kids salon, hairdresser, nail art studio, manicure and pedicure destination in Gurugram for kids, families and moms.",
+    "KidSalonia is a kids and family salon in Sector 67, Gurugram near Airia Mall, offering baby first haircuts, toddler and children’s haircuts, nail art, manicure, pedicure, Mundan at the salon, and advance-booked home Mundan and waxing in supported areas.",
   url: BASE_URL,
   telephone: BUSINESS_PHONE,
   email: "sales@kidsalonia.com",
@@ -194,11 +187,6 @@ export const localBusinessSchema = {
     addressCountry: "IN",
   },
   areaServed: structuredServiceAreas,
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 28.5035,
-    longitude: 77.0386,
-  },
   hasMap:
     "https://maps.google.com/?q=KidSalonia%20A-19%20JMD%20Suburbio%202%20Gurugram",
   paymentAccepted: ["Cash", "UPI", "Credit Card", "Debit Card"],

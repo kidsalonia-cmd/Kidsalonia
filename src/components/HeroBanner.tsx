@@ -42,11 +42,11 @@ const HeroBanner = () => {
           </div>
 
           <h1 className="max-w-3xl text-4xl font-black leading-[1.04] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl xl:text-7xl">
-            Haircuts, Smiles &amp; Happy Memories—Made for Kids
+            Kids Salon in Gurgaon — Happy Haircuts &amp; Big Smiles
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-            Real salon moments, trained kids specialists and a colourful environment for haircuts, mundan, nail art and family grooming in Gurugram.
+            A colourful kids and family salon in Sector 67, Gurugram, near Airia Mall. From baby’s first haircut and toddler trims to Mundan, nail art, manicure and pedicure, plan a happy salon visit.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3 text-sm font-bold text-slate-700">

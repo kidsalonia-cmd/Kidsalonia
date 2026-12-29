@@ -259,14 +259,14 @@ export const seoServices: SEOServicePage[] = [
   {
     slug: "mundan",
     category: "mundan",
-    title: "Mundan Ceremony Gurgaon | Hygienic Baby Mundan",
+    title: "Baby Mundan at Home or Salon in Gurgaon",
     h1: "Mundan Ceremony in Gurgaon",
     metaDescription:
-      "Book a hygienic mundan ceremony in Gurgaon at KidSalonia. Safe full head shave and first haircut services for babies and children.",
+      "Book baby Mundan at KidSalonia Sector 67 salon or enquire about at-home Mundan in Gurgaon. Advance appointments and conveyance confirmation required.",
     serviceName: "Mundan Ceremony",
     serviceType: "Mundan Ceremony",
     intro:
-      "KidSalonia offers hygienic mundan services for babies and children in a calm, clean and family-friendly salon environment.",
+      "KidSalonia offers Mundan at the salon for ₹1,100 and at home for ₹2,100 plus one-way conveyance, subject to availability. Call to confirm your preferred date and location.",
     benefits: [
       "Hygienic tools and setup",
       "Experienced salon team",
@@ -275,9 +275,9 @@ export const seoServices: SEOServicePage[] = [
     ],
     faqs: [
       {
-        question: "Do you provide complete head shave services?",
+        question: "Can I book Mundan at home or at the salon?",
         answer:
-          "Yes, we provide full head shave and mundan services for babies and children.",
+          "Yes. Choose Mundan at Salon or Mundan at Home (Onsite) and confirm your appointment and charges with our team.",
       },
       {
         question: "Is advance booking recommended?",
@@ -327,7 +327,7 @@ export const seoServices: SEOServicePage[] = [
       "KidSalonia supports families seeking a traditional first haircut or mundan service in a hygienic, comfortable salon setting.",
     benefits: [
       "Respectful family experience",
-      "Hygienic full head shave",
+      "Hygienic equipment and preparation",
       "Suitable for babies and children",
       "Convenient Gurgaon location",
     ],
@@ -346,7 +346,7 @@ export const seoServices: SEOServicePage[] = [
   {
     slug: "hygienic-mundan",
     category: "mundan",
-    title: "Hygienic Mundan Gurgaon | Clean Baby Head Shave",
+    title: "Hygienic Baby Mundan in Gurgaon",
     h1: "Hygienic Mundan in Gurgaon",
     metaDescription:
       "Choose hygienic mundan in Gurgaon at KidSalonia with clean equipment, careful handling and a child-friendly salon environment.",

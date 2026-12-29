@@ -118,8 +118,8 @@ const Hair = () => {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <SEO
-        title="Kids Hair Services & Pricing | Haircuts, Styling & Mundan | KidSalonia Gurugram"
-        description="Best kids haircut salon in Gurugram. Boys haircuts from ₹299, girls haircuts from ₹499. Mundan, hair styling, lice treatment & party hair colour. Safe products, trained stylists. Book now!"
+        title="Kids Haircuts & Pricing in Gurgaon | KidSalonia"
+        description="Book boys haircuts from ₹299, girls haircuts from ₹499, baby first haircut, kids hair styling and Mundan in Sector 67 Gurgaon. View prices and appointments."
         canonical="https://www.kidsalonia.com/hair"
         jsonLd={[localBusinessSchema, hairServiceSchema, createFAQSchema(hairFAQs)]}
       />
@@ -137,7 +137,7 @@ const Hair = () => {
         <div className="absolute inset-0 bg-black/45 flex flex-col items-center justify-center text-center px-4">
           <p className="text-white/90 text-lg font-semibold mb-2">KidSalonia</p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4">
-            Kids Hair Services
+            Kids Haircuts &amp; Styling in Gurgaon
           </h1>
           <p className="text-white/80 text-base md:text-lg max-w-2xl">
             Gentle haircuts, fun styling, and safe treatments — designed to keep kids comfortable, smiling, and looking their best
